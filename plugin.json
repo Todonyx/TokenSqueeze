@@ -2,7 +2,7 @@
     "name": "token-squeeze",
     "description": "Five VS Code Copilot agents designed to minimize token usage through shared research caching, model-right-sizing, slim prompts, compressed handoffs, and a decisions log.",
     "version": "1.0.0",
-    "repository": "https://github.com/Todonyx/TokenSqueeze",
+    "repository": "https://github.com/todonyx/tokensqueeze",
     "license": "MIT",
     "agents": ["agents/"],
     "skills": ["skills/"],
