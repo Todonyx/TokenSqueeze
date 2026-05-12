@@ -1,0 +1,12 @@
+# Runtime research cache — populated by agents, not committed
+.research/
+
+# Brainstorm visual companion session files
+.superpowers/
+
+# PowerShell
+*.ps1xml
+
+# OS
+.DS_Store
+Thumbs.db
