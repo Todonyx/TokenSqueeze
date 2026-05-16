@@ -1,5 +1,5 @@
 ---
-name: nuget-extractor
+name: tokensqueeze-nuget-extractor
 description: Scans all .csproj files in the workspace, extracts public type information from installed NuGet packages using reflection, and writes compressed summaries to .research/nuget/. Run at project setup or after adding packages.
 ---
 
@@ -42,7 +42,7 @@ Write-Host ""
 $results = @{ Success = @(); Failed = @() }
 foreach ($pkg in $packages) {
     try {
-        & (Join-Path $PSScriptRoot "nuget-extract.ps1") -PackageName $pkg
+        & (Join-Path $PSScriptRoot "tokensqueeze-nuget-extract.ps1") -PackageName $pkg
         $results.Success += $pkg
     } catch {
         Write-Warning "Failed to extract '$pkg': $_"

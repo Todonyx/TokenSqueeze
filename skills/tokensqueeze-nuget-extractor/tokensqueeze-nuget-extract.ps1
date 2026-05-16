@@ -20,7 +20,7 @@ param(
 
     [string]$OutputDir = ".research/nuget",
 
-    [int]$MaxTokens = 400
+    [int]$MaxTokens = 9999
 )
 
 Set-StrictMode -Version Latest
@@ -100,7 +100,7 @@ function Format-TypeEntry {
     $lines.Add("### $($Type.Name) [$kind]")
 
     if ($Type.IsEnum) {
-        $values = [System.Enum]::GetNames($Type) | Select-Object -First 12
+        $values = [System.Enum]::GetNames($Type) | Select-Object
         $lines.Add("Values: $($values -join ', ')")
         return $lines -join "`n"
     }
@@ -115,7 +115,7 @@ function Format-TypeEntry {
         $_.DeclaringType -eq $Type -and
         -not $_.IsSpecialName -and
         $_.Name -notin $objectMethods
-    } | Select-Object -First 8
+    } | Select-Object
 
     foreach ($method in $methods) {
         $params = ($method.GetParameters() | ForEach-Object {
@@ -129,7 +129,7 @@ function Format-TypeEntry {
     $props = $Type.GetProperties(
         [System.Reflection.BindingFlags]::Public -bor
         [System.Reflection.BindingFlags]::Instance
-    ) | Where-Object { $_.DeclaringType -eq $Type } | Select-Object -First 8
+    ) | Where-Object { $_.DeclaringType -eq $Type } | Select-Object
 
     foreach ($prop in $props) {
         $access = if ($prop.CanRead -and $prop.CanWrite) { "{ get; set; }" }
